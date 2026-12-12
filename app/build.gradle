@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+def releaseSigningPropsFile = rootProject.file('release-signing/signing.properties')
+def releaseSigningProps = new Properties()
+def hasReleaseSigning = releaseSigningPropsFile.isFile()
+def allowUnsignedRelease = providers.gradleProperty('allowUnsignedRelease').getOrElse('false') == 'true'
+if (!hasReleaseSigning && !allowUnsignedRelease) {
+    throw new GradleException('Missing project Release signing properties; use -PallowUnsignedRelease=true only for unsigned CI verification')
+}
+if (hasReleaseSigning) {
+    releaseSigningPropsFile.withInputStream { releaseSigningProps.load(it) }
+} else {
+    logger.lifecycle('CI verification only: the Release APK will be unsigned and not installable.')
+}
+
+android {
+    namespace 'com.cue.articlepilot'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.cue.articlepilot'
+        minSdk 24
+        targetSdk 35
+        versionCode 10
+        versionName '0.8.1'
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile rootProject.file(releaseSigningProps.getProperty('storeFile'))
+                storeType releaseSigningProps.getProperty('storeType', 'JKS')
+                storePassword releaseSigningProps.getProperty('storePassword')
+                keyAlias releaseSigningProps.getProperty('keyAlias')
+                keyPassword releaseSigningProps.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'org.commonmark:commonmark:0.22.0'
+    implementation 'org.commonmark:commonmark-ext-gfm-strikethrough:0.22.0'
+    implementation 'org.commonmark:commonmark-ext-gfm-tables:0.22.0'
+}

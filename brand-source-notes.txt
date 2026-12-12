@@ -1,0 +1,17 @@
+Brand asset source notes (reviewed 2026-12-13)
+
+1) WeChat design resources page: https://wechat.design/tool/brand/
+   - Identifies itself as WeChat brand resources and says to use standard brand graphics without modification.
+   - Lists a 公众号 brand-guideline document, but that doc requires identity login.
+   - The downloadable 公众号.zip is a set of promo images (16:9, 2.35:1, 3:2, 4:3), not the compact icon.
+
+2) Official public-account website: https://mp.weixin.qq.com/
+   - Public HTML references Tencent stylesheet https://res.wx.qq.com/mpres/zh_CN/htmledition/js/homepage/page_login_forcss82a261.css
+   - That CSS's .logo uses https://res.wx.qq.com/mpres/zh_CN/htmledition/comm_htmledition/images/bg/bg_logo82a261.png (250x40); this is the older gray text/Beta wordmark, not the green symbol in the supplied screenshot.
+
+3) Green 公众号 symbol vector reference: https://logohub.afengblog.com/logo/gongzhonghao
+   - Page displays the green three-crescent 公众号 symbol matching the one visible in the supplied screenshot; it provides the 48x48 SVG, #00CC7A fill, and attributes mp.weixin.qq.com as its source.
+   - The source logo shapes can be represented by these paths:
+     M17.93 7.5c-7.5 4.5-6.5 14-3 17 1-6.5 5.672-9.563 7.5-10.781 1.828-1.219 7.5-2.719 13-.719-.5-3.5-10-10-17.5-5.5
+     M41.43 23c-2.466-8.392-11-9-15.5-7.5 7.5 3 8.954 7.858 9.673 9.934.72 2.076.827 9.566-3.673 13.066 4.5-1 11.965-7.108 9.5-15.5
+     M14.43 39c9 3 17.5-.5 18.5-9-3.56 2.913-7.807 2.879-11 2.23-.37-.074-4.17 2.936-4.5 2.77-.332-.166.18-4.135 0-4.22-2.625-1.223-8-4.827-8-12.78-6 9-4 18 5 21
